@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; object-src 'none'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Permission review · Kokeshi Beanstalk</title>
+<link rel="stylesheet" href="review.css">
+<link rel="icon" href="data:,">
+<script defer src="permissions.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header>
+  <svg class="mark" viewBox="0 0 48 58" aria-hidden="true">
+    <path fill="#116752" d="M23 17Q4 20 4 4q20-3 19 13M25 14Q23-2 44 1q-1 16-19 13"/>
+    <path fill="#c54228" d="M16 33Q6 44 9 56h30q2-13-7-23"/>
+    <circle fill="#222b28" cx="24" cy="28" r="17"/><path fill="#fff3d7" d="M11 28q5-1 8-7l1 5h15q5 15-11 16Q10 41 11 28"/>
+    <path stroke="#222b28" d="M17 30l4 0m6 0h4m-10 5q3 3 6 0" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+    <path stroke="#fff3d7" d="M14 48l20 5m-20 0l20-5"/>
+  </svg>
+  <strong>Kokeshi Beanstalk</strong>
+  <span class="stamp">Local review</span>
+</header>
+<main>
+  <div class="hero">
+    <p class="kicker">Agent permissions</p>
+    <h1>What changed?</h1>
+    <p>Compare what an AI agent can do now with what it’s asking to do next. Nothing here connects to an agent or grants access.</p>
+  </div>
+  <noscript>Enable JavaScript to compare profiles on this device.</noscript>
+  <div class="layout">
+    <section class="card" aria-labelledby="access-title">
+      <div class="row"><h2 id="access-title">Access by task</h2><button id="example">Try example</button></div>
+      <p class="help" id="mode">Begin with the agent’s current access, then adjust the proposed column.</p>
+      <a id="jump" href="#decision">View comparison</a>
+      <div id="matrix"></div>
+      <div class="row actions"><button id="copy">Copy current to proposed</button><button id="reset">Start over</button></div>
+      <details id="files">
+        <summary>Open or save permission profiles</summary>
+        <p>Choose only Kokeshi permission profiles. Keep private configuration files and keys out of this tool. Each profile has eight choices and a format version.</p>
+        <div class="filegrid" id="filegrid"></div>
+      </details>
+      <p id="notice" role="status"></p>
+    </section>
+    <section class="card summary" aria-labelledby="decision">
+      <p class="kicker">Your comparison</p>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="decision" tabindex="-1">Choose permissions</h2>
+        <p id="counts"></p>
+      </div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <p id="explain"></p>
+      <div class="row actions"><button id="download" class="primary" disabled>Save report</button><button id="print">Print</button></div>
+      <div id="findings"></div>
+      <details>
+        <summary>Check the details separately</summary>
+        <p>Two profiles can say “approved destinations” and still point to different sites. Confirm exact folders, domains, commands, budgets, recipients and retention periods in the agent’s own controls. A profile is a declaration, not a live inspection.</p>
+      </details>
+    </section>
+  </div>
+  <section id="paper"></section>
+</main>
+<footer><span>Kokeshi Beanstalk</span><span>MIT · Runs on this device</span></footer>
+</body>
+</html>
